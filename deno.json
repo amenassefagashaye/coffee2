@@ -1,0 +1,22 @@
+{
+  "name": "assefa-bingo-server",
+  "version": "1.0.0",
+  "description": "Real-time RTC Bingo Game Server",
+  "tasks": {
+    "start": "deno run --allow-net --allow-read --allow-env server.ts",
+    "dev": "deno run --watch --allow-net --allow-read --allow-env server.ts",
+    "deploy": "deployctl deploy --project=assefa-bingo-game --prod server.ts"
+  },
+  "imports": {
+    "@std/http": "https://deno.land/std@0.168.0/http/mod.ts"
+  },
+  "compilerOptions": {
+    "lib": ["deno.window"],
+    "strict": true
+  },
+  "deploy": {
+    "project": "assefa-bingo-game",
+    "exclude": ["**/node_modules", "**/frontend"],
+    "include": ["server.ts"]
+  }
+}
